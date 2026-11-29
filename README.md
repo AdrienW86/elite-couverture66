@@ -52,3 +52,19 @@ Les tests navigateur démarrent le serveur de production sur `127.0.0.1:3100` et
 Analytics et Speed Insights sont conditionnés à l’accord de l’utilisateur. Les événements ne contiennent aucune coordonnée ni contenu de formulaire. Google Ads est conservé avec un accord publicitaire distinct. Les préférences se modifient sur `/confidentialite`. Les produits Analytics et Speed Insights doivent être activés dans le projet Vercel pour recevoir les mesures réelles.
 
 L’audit initial, les choix de migration et les limites connues figurent dans [docs/MIGRATION.md](docs/MIGRATION.md). Les crédits de la photographie patrimoniale figurent dans [public/PHOTO-LICENSE.md](public/PHOTO-LICENSE.md).
+
+## CODE-V CMS (contenu modifiable)
+
+La page d'accueil est découpée en blocs modifiables (`cms/blocks.tsx`) et son
+contenu d'origine est dans `cms/content.ts`. L'éditeur visuel est sur `/cvcms`.
+
+- **Sans variables CODE-V CMS** : le site affiche exactement le contenu
+  d'origine et `/cvcms` fonctionne en mode essai (modifications gardées dans le
+  navigateur, rien n'est publié).
+- **Avec les variables** (voir `.env.example`) : le site lit la version publiée
+  dans CODE-V CMS ; le client se connecte sur `/cvcms` pour modifier et publier.
+  Si le CMS ne répond pas ou si la page n'y existe pas encore, le contenu
+  d'origine est affiché.
+
+Les paquets `@code-v/cms-*` sont fournis dans `vendor/` (archives du dépôt
+CODE-V-CMS) en attendant leur publication sur un registre npm.
